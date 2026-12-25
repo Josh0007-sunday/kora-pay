@@ -1,9 +1,12 @@
 name = "kora-pay"
 domainChoice = "kora-pay"
-runtime = "docker"
 
+# Dockerfile is auto-detected by Pxxl. `runtime = "docker"` is not a valid
+# pxxl.toml value (top-level `runtime` is an object with `packages`), and it
+# broke deploys with a TOML decode error.
 [build]
 dockerfile = "Dockerfile"
+port = 3000
 
 [env]
 PORT = "3000"
